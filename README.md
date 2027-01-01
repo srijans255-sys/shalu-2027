@@ -29,7 +29,7 @@ Everything editable lives in **`js/config.js`** (one `window.SITE_CONFIG = {...}
 - **Reasons, single promise, wheel predictions, scratch messages, final lines:** all in the same file. (`reasons.items` each take `icon`, `tag`, `hint`, `emoji`, `text`; `promises` is one card with `text`, `sealHint`, `sealedLabel`, `doneNote`.)
 - **Photo frame style:** add `wide: true` to a `photos.slides` entry to show that photo in a widescreen "contain" frame instead of the 3:4 polaroid crop.
 - **Photos:** replace files in `assets/photos/` keeping the same names (or change `src` in config).
-- **Music:** replace `assets/music/music-jigar.mp3` with any soft instrumental (loops automatically; plays after the seal is tapped).
+- **Music:** replace `assets/music/music-aarzu.mp3` with any soft instrumental (loops automatically; plays after the seal is tapped).
 - **Days-since-December counter:** `startedDecember` (currently `2026-12-10`, the day they first met).
 - **Background image (stages 1–9):** `assets/photos/bg.jpg`, shown under a dark gradient from `.bg` in `css/style.css`.
 
@@ -54,7 +54,7 @@ Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S
 ## Notes
 
 - Fonts (Caveat, Playfair Display, Poppins — all SIL Open Font License) are self-hosted in `assets/fonts/`, so the site works offline and needs no Google Fonts request.
-- Music is a locally synthesized instrumental cover of "Jaane Kahan Mera Jigar Gaya Ji" (96 bpm, 90 s, circular reverb loop so the boundary is seamless) — no copyrighted recording is included.
+- Music is a locally synthesized instrumental cover of "Aarzu" by Khan, Noor & Madhurxo (B major, 72 bpm, 90 s, circular reverb loop so the boundary is seamless) — no copyrighted recording is included.
 - The site is static, has no trackers, no analytics, no cookies.
 - `robots.txt` + `<meta name="robots" content="noindex, nofollow">` keep it out of search engines.
 
@@ -69,7 +69,7 @@ js/app.js          stage engine, canvas FX, scratch/wheel/catch game, envelope, 
 js/point.js        Point & Quote mode (only active with ?point=1 / ?fix=1)
 assets/photos/     p1..p7.jpg + video_poster.jpg + bg.jpg (stage background)
 assets/video/      her.mp4
-assets/music/      music-jigar.mp3
+assets/music/      music-aarzu.mp3
 assets/fonts/      7 .woff2 files
 robots.txt / .nojekyll
 ```
