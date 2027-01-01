@@ -73,7 +73,7 @@ window.SITE_CONFIG = {
       { icon: "🌅", tag: "reason #2", hint: "try again 👇", emoji: "🤣", text: "Sach mein lagta hai ki mere paas reason honge? 🤣🤣 Accha chalo, doosra dekho!" },
       { icon: "😊", tag: "reason #3", hint: "kholo kholo 👀", emoji: "🤪", text: "🤪🤪🤪🤪 Accha theek hai… doosra vaada pakka!" },
       { icon: "🎧", tag: "reason #4", hint: "promise pakka? 🤞", emoji: "🤪", text: "Pakka promise… karunga bhi, kasam se! 🤪🤪🤪" },
-      { icon: "📱", tag: "reason #5", hint: "mat kholo 🙈", emoji: "😏", text: "Sorry 😘😘😘 par tumhe toh pata hai na… 😏😏 khud hi dekho…" },
+      { icon: "📱", tag: "reason #5", hint: "mat kholo 🙈", emoji: "😏", text: "hehehe..... Sorry 😘😘😘 magar tumhe pata hai reason 😏, khud dekho.....😏" },
       { icon: "🫂", tag: "reason #6", hint: "last one 🥰", emoji: "🥰", text: "Sheeshe mein 🥰🥰 apne gaalon ko dekho!" }
     ],
     doneNote: "Sab khol liya? Dekha — koi reason chahiye hi nahi tha 😌📸 Ab thodi si tasveerein dekho!"
