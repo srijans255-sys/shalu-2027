@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   herName: "Shalu",
   nicknames: ["pasandida aurat", "bacchi"],
-  startedDecember: "2026-12-01T00:00:00",
+  startedDecember: "2026-12-10T00:00:00",
 
   greet: {
     dateLine: "01 • 01 • 2027",
@@ -16,26 +16,32 @@ window.SITE_CONFIG = {
   },
 
   question: {
-    title: "Pehle ek chhota sawaal 👀",
-    text: "Shalu, kya tum ready ho 2027 ki pehli parchi padhne ke liye?",
-    options: [
-      { label: "Haan, bilkul! 💖", toast: "Acha answer! 😌 Chalo phir…" },
-      { label: "Obviously 😌", toast: "Obviously! Tumse koi aur answer expect bhi nahi tha 🎀" }
-    ]
+    title: "Do you love me? 👀",
+    text: "Sach sach batao, Shalu…",
+    yes: "Yes 🥰",
+    no: [
+      "No 😏",
+      "Pakka no? 🤨",
+      "Ek baar phir socho 🥺",
+      "Itna bhi gussa? 😭",
+      "Naaah, tum toh meri ho hi 😌",
+      "No dabega nahi, try karo 😜",
+      "Sochlo… main wait karunga 🫶",
+      "Tumse na bolte hue banta hi nahi 😘"
+    ],
+    yesToast: "Knew it! 😌💖 Ab padho aage…",
+    noToast: "Arre! Yeh No thoda dheere chalta hai… 😏"
   },
 
   months: {
-    title: "My 2026, mahina by mahina",
-    lead: "Jaise-jaise saal chala…",
-    months: [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov"
-    ],
+    title: "My 2026",
+    lead: "Saal ke baaki mahine bhool jaao… bas ek tap karo 👇",
+    months: [],
     december: "Dec",
     decemberHint: "tap karo 👆",
     revealTitle: "You arrived.",
-    revealText: "Pura saal ek taraf, tumhara December ek taraf. Tumne saal ka ending itna beautiful bana diya ki main baaki saal bhool gaya.",
-    counterLabel: "December ne tumhe bheja, tab se:",
+    revealText: "Pura saal ek taraf, tumhara December me aana ek taraf. meri pura saale utna accha nahi tha jo bolu ki kuch kiya hai but tumne ending best bana diya.",
+    counterLabel: "10 Dec — jis din hum pehli baar mile, tab se:",
     counterSuffix: "din"
   },
 
@@ -62,12 +68,12 @@ window.SITE_CONFIG = {
     title: "Reasons I Love You",
     lead: "Tap each card — ek ek karke padhna 🎀",
     items: [
-      { icon: "🎄", text: "You made December feel bigger than the whole year. Pura saal ek taraf, tum ek taraf." },
-      { icon: "🌅", text: "You gave me reasons to look forward to things. Ab har din mein kuch accha hone ka intezaar rehta hai." },
-      { icon: "😊", text: "Tumhari smile pe sirf tumhari smile nahi hoti — mera pura mood theek ho jaata hai." },
-      { icon: "🎧", text: "You listen to my bakwaas like it matters. Aur yahi baat sabse zyada matter karti hai." },
-      { icon: "📱", text: "You turned ordinary days into 'notification aayi kya?' days." },
-      { icon: "🫂", text: "You gave me 'US'. Aur ab mujhe kisi aur cheez ki zaroorat nahi." }
+      { icon: "🎄", text: "tumko pasand karne ka reason nahi chaiye phir bi sunna hai to dusra click karo😊😊" },
+      { icon: "🌅", text: "tumko sahi me lagta hai ki mere pass reason hoga 🤣🤣 accha dusra dekho" },
+      { icon: "😊", text: "🤪🤪🤪🤪 accha dusra paaka promise" },
+      { icon: "🎧", text: "paaka promise......... karunga 🤪🤪🤪" },
+      { icon: "📱", text: "Sorry 😘😘😘 magar tumhe pata hai 😏😏khud dekho ....." },
+      { icon: "🫂", text: "sheese me 🥰🥰 gaalo ko" }
     ],
     doneNote: "Sab khul gaya? Ab thodi si tasveerein dekho 📸"
   },
@@ -77,25 +83,13 @@ window.SITE_CONFIG = {
     lead: "Kuch tasveerein, kuch pal — sab favourite.",
     slides: [
       { src: "assets/photos/p7.jpg", caption: "Phool toh bahane hain — asli phool toh tum ho 🌸" },
-      { src: "assets/photos/p1.jpg", caption: "Yeh pout… meri sabse badi weakness 😘" },
+      { src: "assets/photos/p1.jpg", caption: "Yeh pout… aahh....... meri 2nd sabse badi weakness 😘" },
       { src: "assets/photos/p2.jpg", caption: "Tumhari aankhein — meri favourite jagah 🤍" },
-      { src: "assets/photos/p3.jpg", caption: "Cheeks jo main abhi tak poke nahi kar paya 👉👈" },
-      { src: "assets/photos/p4.jpg", caption: "Nose pin + 🤍 = meri favourite notification" },
+      { src: "assets/photos/p3.jpg", caption: "ye 1st weekness 😭..... ahh😭....... kha jaunga inko me kasam se👉👈😋" },
+      { src: "assets/photos/p4.jpg", caption: "Nose pin + 🤍 = meri favourite notification aur raat ka soone se phele ki medicine" },
       { src: "assets/photos/p5.jpg", caption: "Traditional Shalu = kisi film ki heroine 🎬✨" },
       { src: "assets/photos/p6.jpg", caption: "Black & white, phir bhi meri duniya roshan ✨" },
-      { src: "assets/video/her.mp4", poster: "assets/photos/video_poster.jpg", video: true, caption: "Live, raw, bina filter — meri favourite reel 🎥💗" }
-    ]
-  },
-
-  timeline: {
-    title: "Us, so far",
-    lead: "Kuch pal jo picture mein nahi hain, phir bhi sabse zyada real hain.",
-    items: [
-      { emoji: "✨", title: "Jab hum mile (online)", text: "Ek random si baat se shuru hua… aur dheere dheere meri sabse favourite baat ban gaya." },
-      { emoji: "💬", title: "Raat ke lambe conversations", text: "Jahan neend aani thi, wahan tumhare messages aur interesting hote gaye." },
-      { emoji: "🎄", title: "December 2026", text: "Not the best year, best ending. Tum aayi, aur saal theek hone laga." },
-      { emoji: "🎆", title: "1 January 2027", text: "Naye saal ki pehli subah, tumhare saath — chahe screen pe hi sahi." },
-      { emoji: "🤞", title: "2027 ka pehla milestone", text: "Pehli baar aamne-saamne milna. Bahut jald. Promise." }
+      { src: "assets/video/her.mp4", poster: "assets/photos/video_poster.jpg", video: true, caption: "meri favourite reel 🎥💗 , Bass kab wo lipsitck taste karne ko milegi patani 🥹🥹" }
     ]
   },
 
@@ -106,7 +100,7 @@ window.SITE_CONFIG = {
     scratch: {
       hint: "Ungli ya mouse se scratch karo 🪙",
       messages: [
-        "Tum meri sabse favourite 'acchi ho' ho, Shalu 🎀",
+        "Tum meri sabse favourite 'bacchi ho' ho, Shalu 🎀",
         "Main tumhe bahut saal tak pareshan karne wala hoon 😌💗",
         "You're my favourite person. Aaj, kal, aur 2027 mein bhi. ❤️"
       ],

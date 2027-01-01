@@ -12,7 +12,7 @@
   if (!/[?&#](point|fix)(=|&|#|$)/.test(qs)) return;
 
   var STAGE_NAMES = ['Greet', 'Sawaal', 'My 2026', 'Letter', 'Reasons', 'Photos',
-    'Us so far', 'Play Zone', 'Promise Wall', 'Bucket List', 'Final'];
+    'Play Zone', 'Promise Wall', 'Bucket List', 'Final'];
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function idxOf(all, el) { return all.indexOf(el); }
@@ -96,6 +96,11 @@
     if (p) { all = $$('.tl-item', stage); return 'timeline item ' + (idxOf(all, p) + 1) + ' of ' + all.length; }
     p = el.closest('.mchip');
     if (p) return p.classList.contains('dec') ? 'December chip (tap karo)' : 'month chip ' + clean(p.textContent);
+    p = el.closest('#qYes');
+    if (p) return 'Yes button';
+    p = el.closest('#qNo');
+    if (p) return 'dodging No button (label: ' + clip(p.textContent, 28) + ')';
+    if (el.closest('#qNote')) return 'No-button hint line';
     p = el.closest('.q-opt');
     if (p) return 'answer button "' + clip(p.textContent, 30) + '"';
     p = el.closest('.play-tab');
@@ -168,7 +173,7 @@
     var code = 'S' + (si + 1) + ' · ' + STAGE_NAMES[si] + (part ? ' · ' + part : '');
     return { code: code, snippet: quoteOf(el, part), el: semanticEl(el) };
   }
-  var SEM = '.lp,.flip,.slide,.note,.wish,.tl-item,.mchip,.q-opt,.play-tab,#decReveal,.counter,#scratchWrap,.wheel-wrap,.catch-box,#holdHeart,#finalCard,.letter-paper,.hero-title,.stage-title,.lead,.sub,.fine,.eyebrow,.hero-pill,.done-note,.promise-counter,.polaroid,.btn,.link-btn';
+  var SEM = '.lp,.flip,.slide,.note,.wish,.tl-item,.mchip,.q-opt,.play-tab,#decReveal,.counter,#scratchWrap,.wheel-wrap,.catch-box,#holdHeart,#finalCard,.letter-paper,.hero-title,.stage-title,.lead,.sub,.fine,.eyebrow,.hero-pill,.done-note,.promise-counter,.polaroid,.btn,.link-btn,#qYes,#qNo,#qNote';
   function semanticEl(el) {
     if (el.closest('#nav,#musicBtn,#cover')) return el;
     var s = el.closest(SEM);

@@ -165,46 +165,69 @@
     }
   });
 
-  /* 1 — Love question */
+  /* 1 — Love question (Yes / dodging No) */
   STAGES.push({
     build: function () {
-      var opts = C.question.options.map(function (o, i) {
-        return '<button class="btn q-opt ' + (i === 0 ? 'primary' : 'ghost') + '" data-q="' + i + '">' + o.label + '</button>';
-      }).join('');
       return '<section class="stage" data-i="1"><div class="stage-inner center">' +
         '<div class="eyebrow">Ek chhota sawaal</div>' +
         '<h2 class="stage-title">' + C.question.title + '</h2>' +
         '<div class="q-orb">💌</div>' +
         '<p class="lead">' + C.question.text + '</p>' +
-        '<div class="q-opts">' + opts + '</div>' +
-        '<button class="link-btn" data-next>skip →</button>' +
+        '<div class="q-yn" id="qYn">' +
+        '<button class="btn primary q-yes" id="qYes">' + C.question.yes + '</button>' +
+        '<button class="btn ghost q-no" id="qNo">' + C.question.no[0] + '</button>' +
+        '</div>' +
+        '<p class="fine q-note" id="qNote"></p>' +
         '</div></section>';
     },
     onEnter: function (root) {
-      $$('[data-q]', root).forEach(function (b) {
-        b.addEventListener('click', function () {
-          var i = +b.getAttribute('data-q');
-          var r = b.getBoundingClientRect();
-          fx.hearts(r.left + r.width / 2, r.top + r.height / 2, 16);
-          toast(C.question.options[i].toast);
-          b.classList.add('chosen');
-          setTimeout(function () { api.next(); }, 700);
-        });
+      var yes = $('#qYes', root), no = $('#qNo', root), wrap = $('#qYn', root), note = $('#qNote', root);
+      var tries = 0, done = false, lastTs = 0;
+      var msgs = C.question.no;
+      yes.addEventListener('click', function () {
+        if (done) return;
+        done = true;
+        var r = yes.getBoundingClientRect();
+        fx.hearts(r.left + r.width / 2, r.top + r.height / 2, 20);
+        fx.burst(r.left + r.width / 2, r.top + r.height / 2, { kind: 'confetti', count: 36 });
+        toast(C.question.yesToast);
+        yes.style.transform = 'scale(1.08)';
+        setTimeout(function () { api.next(); }, 750);
       });
+      function dodge() {
+        if (done) return;
+        var now = Date.now();
+        if (now - lastTs < 260) return;
+        lastTs = now;
+        tries++;
+        no.textContent = msgs[Math.min(tries, msgs.length - 1)];
+        var wr = wrap.getBoundingClientRect();
+        var nr = no.getBoundingClientRect();
+        var scale = Math.max(0.55, 1 - tries * 0.055);
+        var maxX = Math.max(0, wr.width - nr.width);
+        var dx = (Math.random() * 2 - 1) * Math.min(maxX, wr.width * 0.36);
+        var dy = (Math.random() * 2 - 1) * Math.min(34, Math.max(0, wr.height - nr.height) * 0.4);
+        no.style.setProperty('--dx', dx.toFixed(0) + 'px');
+        no.style.setProperty('--dy', dy.toFixed(0) + 'px');
+        no.style.setProperty('--scale', scale.toFixed(2));
+        yes.style.transform = 'scale(' + (1 + Math.min(tries, 6) * 0.05).toFixed(2) + ')';
+        if (tries === 2) note.textContent = '…No button thoda dara hua hai 👀';
+        if (tries >= msgs.length - 1) note.textContent = 'Dekha? No bola hi nahi jaa raha 😌';
+      }
+      no.addEventListener('pointerenter', dodge);
+      no.addEventListener('pointerdown', function (e) { dodge(); });
+      no.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); dodge(); });
     }
   });
 
   /* 2 — My 2026 */
   STAGES.push({
     build: function () {
-      var chips = C.months.months.map(function (m) {
-        return '<button class="mchip" data-m="' + m + '">' + m + '</button>';
-      }).join('');
       return '<section class="stage" data-i="2"><div class="stage-inner">' +
         '<div class="eyebrow">My 2026</div>' +
         '<h2 class="stage-title">' + C.months.title + '</h2>' +
         '<p class="lead">' + C.months.lead + '</p>' +
-        '<div class="months">' + chips +
+        '<div class="months">' +
         '<button class="mchip dec" id="decChip"><span>Dec</span><small>' + C.months.decemberHint + '</small></button>' +
         '</div>' +
         '<div class="dec-reveal" id="decReveal">' +
@@ -222,9 +245,6 @@
       var src = $('#decReveal', root);
       var startTs = new Date(C.startedDecember).getTime();
       $('#cntDays', root).textContent = Math.max(1, Math.floor((Date.now() - startTs) / 86400000) + 1);
-      $$('[data-m]', root).forEach(function (b) {
-        b.addEventListener('click', function () { toast(b.getAttribute('data-m') + ' — ' + (MONTH_LINES[b.getAttribute('data-m')] || '…')); });
-      });
       if (!dec._wired) {
         dec._wired = true;
         dec.addEventListener('click', function () {
@@ -369,23 +389,6 @@
     }
   });
 
-  /* 6 — Timeline */
-  STAGES.push({
-    build: function () {
-      var items = C.timeline.items.map(function (it, i) {
-        return '<li class="tl-item" style="--i:' + i + '"><div class="tl-dot"></div><div class="tl-card">' +
-          '<span class="tl-emoji">' + it.emoji + '</span><h4>' + it.title + '</h4><p>' + it.text + '</p></div></li>';
-      }).join('');
-      return '<section class="stage" data-i="6"><div class="stage-inner">' +
-        '<div class="eyebrow">Our Timeline</div>' +
-        '<h2 class="stage-title">' + C.timeline.title + '</h2>' +
-        '<p class="lead">' + C.timeline.lead + '</p>' +
-        '<ol class="tl">' + items + '</ol>' +
-        '<div class="center-row"><button class="btn primary" data-next>Next →</button></div>' +
-        '</div></section>';
-    }
-  });
-
   /* 7 — Play zone */
   STAGES.push({
     build: function () {
@@ -396,7 +399,7 @@
         var a = i * 60 + 30;
         return '<span class="wl" style="transform: translate(-50%,-50%) rotate(' + a + 'deg) translateY(-104px) rotate(0deg)">' + s.label + '</span>';
       }).join('');
-      return '<section class="stage" data-i="7"><div class="stage-inner">' +
+      return '<section class="stage" data-i="6"><div class="stage-inner">' +
         '<div class="eyebrow">Play Zone</div>' +
         '<h2 class="stage-title">' + C.play.title + '</h2>' +
         '<p class="lead">' + C.play.lead + '</p>' +
@@ -645,7 +648,7 @@
       var notes = C.promises.items.map(function (p, i) {
         return '<button class="note ' + p.color + '" data-p="' + i + '"><span class="note-pin">🤍</span><span class="note-txt">' + p.text + '</span><span class="note-stamp">sealed 🫂</span></button>';
       }).join('');
-      return '<section class="stage" data-i="8"><div class="stage-inner">' +
+      return '<section class="stage" data-i="7"><div class="stage-inner">' +
         '<div class="eyebrow">Promise Wall</div>' +
         '<h2 class="stage-title">' + C.promises.title + '</h2>' +
         '<p class="lead">' + C.promises.lead + '</p>' +
@@ -680,7 +683,7 @@
       var items = C.bucket.items.map(function (t, i) {
         return '<button class="wish" data-w="' + i + '"><span class="wbox"></span><span class="wtxt">' + t + '</span></button>';
       }).join('');
-      return '<section class="stage" data-i="9"><div class="stage-inner">' +
+      return '<section class="stage" data-i="8"><div class="stage-inner">' +
         '<div class="eyebrow">2027 Bucket List</div>' +
         '<h2 class="stage-title">' + C.bucket.title + '</h2>' +
         '<p class="lead">' + C.bucket.lead + '</p>' +
@@ -715,7 +718,7 @@
   /* 10 — Final declaration */
   STAGES.push({
     build: function () {
-      return '<section class="stage" data-i="10"><div class="stage-inner center">' +
+      return '<section class="stage" data-i="9"><div class="stage-inner center">' +
         '<div class="eyebrow">Declaration</div>' +
         '<h2 class="stage-title">' + C.final.title + '</h2>' +
         '<p class="lead">' + C.final.lead + '</p>' +
