@@ -69,12 +69,12 @@ window.SITE_CONFIG = {
     title: "Reasons I Love You 💘",
     lead: "Warning: yahan koi reason serious nahi hai 😜 Tap karke kholo 👇",
     items: [
-      { icon: "🎄", tag: "reason #1", hint: "tap karo 👆", emoji: "😊", text: "tumko pasand karne ka reason nahi chaiye phir bi sunna hai to dusra click karo😊😊" },
-      { icon: "🌅", tag: "reason #2", hint: "try again 👇", emoji: "🤣", text: "tumko sahi me lagta hai ki mere pass reason hoga 🤣🤣 accha dusra dekho" },
-      { icon: "😊", tag: "reason #3", hint: "kholo kholo 👀", emoji: "🤪", text: "🤪🤪🤪🤪 accha dusra paaka promise" },
-      { icon: "🎧", tag: "reason #4", hint: "promise pakka? 🤞", emoji: "🤪", text: "paaka promise......... karunga 🤪🤪🤪" },
-      { icon: "📱", tag: "reason #5", hint: "mat kholo 🙈", emoji: "😏", text: "Sorry 😘😘😘 magar tumhe pata hai 😏😏khud dekho ....." },
-      { icon: "🫂", tag: "reason #6", hint: "last one 🥰", emoji: "🥰", text: "sheese me 🥰🥰 gaalo ko" }
+      { icon: "🎄", tag: "reason #1", hint: "tap karo 👆", emoji: "😊", text: "Tumko pasand karne ka koi reason chahiye hi nahi… phir bhi sunna hai toh doosra card kholo 😊😊" },
+      { icon: "🌅", tag: "reason #2", hint: "try again 👇", emoji: "🤣", text: "Sach mein lagta hai ki mere paas reason honge? 🤣🤣 Accha chalo, doosra dekho!" },
+      { icon: "😊", tag: "reason #3", hint: "kholo kholo 👀", emoji: "🤪", text: "🤪🤪🤪🤪 Accha theek hai… doosra vaada pakka!" },
+      { icon: "🎧", tag: "reason #4", hint: "promise pakka? 🤞", emoji: "🤪", text: "Pakka promise… karunga bhi, kasam se! 🤪🤪🤪" },
+      { icon: "📱", tag: "reason #5", hint: "mat kholo 🙈", emoji: "😏", text: "Sorry 😘😘😘 par tumhe toh pata hai na… 😏😏 khud hi dekho…" },
+      { icon: "🫂", tag: "reason #6", hint: "last one 🥰", emoji: "🥰", text: "Sheeshe mein 🥰🥰 apne gaalon ko dekho!" }
     ],
     doneNote: "Sab khol liya? Dekha — koi reason chahiye hi nahi tha 😌📸 Ab thodi si tasveerein dekho!"
   },
