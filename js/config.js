@@ -43,18 +43,18 @@ window.SITE_CONFIG = {
     title: "Ek letter, sirf tumhare liye",
     sub: "💌 dhyan se padhna… yeh seedha dil se likha hai",
     paragraphs: [
-      "Happy New Year, my pasandida aurat! ❤️",
-      "Honestly, 2026 wasn't really the best year for me. It was a year that felt a little out of place, a little exhausting, and not quite what I had hoped it would be. But then December happened, and so did you. Somehow, you made the ending of my year so beautiful that I almost forgot how the rest of it went.",
-      "I genuinely want to thank you for coming into my life. Thank you for making me smile, for giving me reasons to look forward to things, and for becoming such a special part of my days. I don't know how things would have been if we hadn't crossed paths, but I'm really glad we did.",
-      "And for 2027, I don't want to wish for a perfect year with you. I want a real one.",
-      "May we love, connect, meet, explore, laugh, fight, annoy each other, sometimes even lie about silly things, enjoy the smallest moments, cry, get sad, get angry, make memories and find countless reasons to be happy together.",
-      "I don't expect every day to be beautiful or every moment to be easy. I just hope that whatever comes our way, we choose to stay, communicate, understand each other and work through it rather than give up on what we're building.",
-      "I want us to be there for the things we started, the dreams we share, the plans we make and even the little things we haven't discovered yet.",
-      "I hope 2027 brings you all the happiness, growth and love you deserve. And I hope I get to be a part of that happiness.",
-      "Here's to more conversations, more meetings, more memories, more silly fights, more adventures and more of US.",
-      "Let's not just enter 2027 together; let's make it a year worth remembering together.",
-      "And one last thing: I'm really, really glad that December brought you into my life.",
-      "Happy New Year, meri pasandida aurat. ❤️🫂"
+      "Happyyyy New Year, meri pasandida aurat! ❤️🫂",
+      "Honestly, 2026 mere liye kuch khaas achha saal nahi tha. Kaafi cheezein waise nahi hui jaise main chahta tha, and overall it wasn't really a year I would call my best. But then December happened, and so did YOU. Pata nahi kaise, but tumne mere saal ke aakhri kuch din itne special bana diye ki ab peeche mudkar dekhta hoon toh 2026 itna bura bhi nahi lagta.",
+      "I genuinely want to thank you for coming into my life. Thank you for making me smile, for giving me reasons to look forward to things, aur meri life mein itni pyaari jagah banane ke liye. I'm really glad ki hum mile, baat hui, aur dheere-dheere tum meri life ka itna special part ban gayi.",
+      "And 2027 ke liye meri wish koi perfect fairytale year ki nahi hai. I just want a REAL year with you.",
+      "Iss saal hum pyaar karein, ek dusre ko aur samjhein, connect karein, milte rahein, naye experiences karein, khoob hasein, ek dusre ko irritate karein, chhoti-chhoti baaton pe ladein, kabhi gussa ho, kabhi royein, kabhi sad ho, kabhi ridiculously happy ho. Thodi masti, thodi pagalpan, thodi nok-jhok aur dher saari memories banayein.",
+      "I don't expect every day to be perfect or everything to go our way. Bas itna chahta hoon ki chahe situations kaisi bhi ho, hum ek dusre ka saath na chhodein. Baat karein, samjhein, galtiyan maaf karein aur har baar ek dusre ko choose karein.",
+      "Main chahta hoon ki hum sirf naye saal mein enter na karein, balki un sabhi cheezon ko bhi complete karein jo humne saath shuru ki hain. Jo plans banaye hain, jo dreams dekhe hain, jo promises kiye hain aur jo memories abhi banani baaki hain, un sab ke liye hum saath rahein.",
+      "I hope 2027 tumhare liye bahut saari happiness, growth, success aur endless smiles lekar aaye. You deserve all the beautiful things in life, and I hope I get to be a part of those beautiful moments.",
+      "Bas ek hi wish hai, 2027 mein hum saath rahein, aur uske baad aane wale har saal mein bhi. ❤️",
+      "Thank you for making my December beautiful, and hopefully, thank you in advance for making so many more days beautiful in the years to come.",
+      "Here's to US, to our beginning, to everything we are, and everything we are yet to become.",
+      "Happy New Year once again, meri pasandida aurat. ❤️🫂"
     ]
   },
 
