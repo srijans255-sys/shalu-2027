@@ -12,7 +12,7 @@
   if (!/[?&#](point|fix)(=|&|#|$)/.test(qs)) return;
 
   var STAGE_NAMES = ['Greet', 'Sawaal', 'My 2026', 'Letter', 'Reasons', 'Photos',
-    'Play Zone', 'Promise Wall', 'Bucket List', 'Final'];
+    'Play Zone', 'Promise', 'Final'];
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function idxOf(all, el) { return all.indexOf(el); }
@@ -88,12 +88,8 @@
       if (el.closest('.ph')) return 'photo ' + i;
       return 'photo slide ' + i + ' of ' + all.length;
     }
-    p = el.closest('.note');
-    if (p) { all = $$('.note', stage); return 'promise note ' + (idxOf(all, p) + 1) + ' of ' + all.length; }
-    p = el.closest('.wish');
-    if (p) { all = $$('.wish', stage); return 'bucket item ' + (idxOf(all, p) + 1) + ' of ' + all.length; }
-    p = el.closest('.tl-item');
-    if (p) { all = $$('.tl-item', stage); return 'timeline item ' + (idxOf(all, p) + 1) + ' of ' + all.length; }
+    p = el.closest('#promiseCard');
+    if (p) return 'single promise card';
     p = el.closest('.mchip');
     if (p) return p.classList.contains('dec') ? 'December chip (tap karo)' : 'month chip ' + clean(p.textContent);
     p = el.closest('#qYes');
@@ -139,7 +135,7 @@
   function quoteOf(el, part) {
     var p = el.closest('figcaption');
     if (p) return clip(p.textContent, 220);
-    p = el.closest('.lp, .flip, .slide, .note, .wish, .tl-item, .mchip, .q-opt, .play-tab, .wish, .hero-title, .stage-title, .lead, .sub, .fine, .done-note, .promise-counter, .eyebrow, .hero-pill, .hero-script');
+    p = el.closest('.lp, .flip, .slide, #promiseCard, .mchip, .q-opt, .play-tab, .hero-title, .stage-title, .lead, .sub, .fine, .done-note, .eyebrow, .hero-pill, .hero-script');
     if (p) {
       var media = p.querySelector('img, video');
       if (media && clean(p.textContent) === '') return media.tagName === 'VIDEO' ? 'video ' + (media.getAttribute('src') || '') : 'photo ' + (media.getAttribute('src') || '');
@@ -173,7 +169,7 @@
     var code = 'S' + (si + 1) + ' · ' + STAGE_NAMES[si] + (part ? ' · ' + part : '');
     return { code: code, snippet: quoteOf(el, part), el: semanticEl(el) };
   }
-  var SEM = '.lp,.flip,.slide,.note,.wish,.tl-item,.mchip,.q-opt,.play-tab,#decReveal,.counter,#scratchWrap,.wheel-wrap,.catch-box,#holdHeart,#finalCard,.letter-paper,.hero-title,.stage-title,.lead,.sub,.fine,.eyebrow,.hero-pill,.done-note,.promise-counter,.polaroid,.btn,.link-btn,#qYes,#qNo,#qNote';
+  var SEM = '.lp,.flip,.slide,#promiseCard,.mchip,.q-opt,.play-tab,#decReveal,.counter,#scratchWrap,.wheel-wrap,.catch-box,#holdHeart,#finalCard,.letter-paper,.hero-title,.stage-title,.lead,.sub,.fine,.eyebrow,.hero-pill,.done-note,.polaroid,.btn,.link-btn,#qYes,#qNo,#qNote';
   function semanticEl(el) {
     if (el.closest('#nav,#musicBtn,#cover')) return el;
     var s = el.closest(SEM);

@@ -65,17 +65,18 @@ window.SITE_CONFIG = {
   },
 
   reasons: {
-    title: "Reasons I Love You",
-    lead: "Tap each card — ek ek karke padhna 🎀",
+    eyebrow: "Reasons? 🤭",
+    title: "Reasons I Love You 💘",
+    lead: "Warning: yahan koi reason serious nahi hai 😜 Tap karke kholo 👇",
     items: [
-      { icon: "🎄", text: "tumko pasand karne ka reason nahi chaiye phir bi sunna hai to dusra click karo😊😊" },
-      { icon: "🌅", text: "tumko sahi me lagta hai ki mere pass reason hoga 🤣🤣 accha dusra dekho" },
-      { icon: "😊", text: "🤪🤪🤪🤪 accha dusra paaka promise" },
-      { icon: "🎧", text: "paaka promise......... karunga 🤪🤪🤪" },
-      { icon: "📱", text: "Sorry 😘😘😘 magar tumhe pata hai 😏😏khud dekho ....." },
-      { icon: "🫂", text: "sheese me 🥰🥰 gaalo ko" }
+      { icon: "🎄", tag: "reason #1", hint: "tap karo 👆", emoji: "😊", text: "tumko pasand karne ka reason nahi chaiye phir bi sunna hai to dusra click karo😊😊" },
+      { icon: "🌅", tag: "reason #2", hint: "try again 👇", emoji: "🤣", text: "tumko sahi me lagta hai ki mere pass reason hoga 🤣🤣 accha dusra dekho" },
+      { icon: "😊", tag: "reason #3", hint: "kholo kholo 👀", emoji: "🤪", text: "🤪🤪🤪🤪 accha dusra paaka promise" },
+      { icon: "🎧", tag: "reason #4", hint: "promise pakka? 🤞", emoji: "🤪", text: "paaka promise......... karunga 🤪🤪🤪" },
+      { icon: "📱", tag: "reason #5", hint: "mat kholo 🙈", emoji: "😏", text: "Sorry 😘😘😘 magar tumhe pata hai 😏😏khud dekho ....." },
+      { icon: "🫂", tag: "reason #6", hint: "last one 🥰", emoji: "🥰", text: "sheese me 🥰🥰 gaalo ko" }
     ],
-    doneNote: "Sab khul gaya? Ab thodi si tasveerein dekho 📸"
+    doneNote: "Sab khol liya? Dekha — koi reason chahiye hi nahi tha 😌📸 Ab thodi si tasveerein dekho!"
   },
 
   photos: {
@@ -88,7 +89,7 @@ window.SITE_CONFIG = {
       { src: "assets/photos/p3.jpg", caption: "ye 1st weekness 😭..... ahh😭....... kha jaunga inko me kasam se👉👈😋" },
       { src: "assets/photos/p4.jpg", caption: "Nose pin + 🤍 = meri favourite notification aur raat ka soone se phele ki medicine" },
       { src: "assets/photos/p5.jpg", caption: "Traditional Shalu = kisi film ki heroine 🎬✨" },
-      { src: "assets/photos/p6.jpg", caption: "Black & white, phir bhi meri duniya roshan ✨" },
+      { src: "assets/photos/p6.jpg", wide: true, caption: "Black & white, phir bhi meri duniya roshan ✨" },
       { src: "assets/video/her.mp4", poster: "assets/photos/video_poster.jpg", video: true, caption: "meri favourite reel 🎥💗 , Bass kab wo lipsitck taste karne ko milegi patani 🥹🥹" }
     ]
   },
@@ -131,33 +132,14 @@ window.SITE_CONFIG = {
   },
 
   promises: {
-    title: "Promise Wall",
-    lead: "Tap each promise to seal it — yeh mere wade hain, tumse.",
-    counterSuffix: "promises sealed",
-    items: [
-      { color: "rose", text: "Main har baar tumhe choose karunga — good days aur off days, dono mein. ❤️" },
-      { color: "cream", text: "Jab bhi kuch galat hoga, main bhaagunga nahi. Baat karunga, samjhunga, theek karunga. 🤍" },
-      { color: "gold", text: "Jo humne shuru kiya hai — bhale dheere ho, main uske liye hamesha rahunga. 🫂" },
-      { color: "plum", text: "Tumhari khushi, growth aur sapne — un sab mein main khushi se tumhare saath rahunga. ✨" },
-      { color: "rose", text: "Chhoti-chhoti ladaiyan hongi toh sorry bolna aata hai mujhe. Tumhari smile wapas laane tak nahi maanunga. 😌" },
-      { color: "cream", text: "Aur 2027 — hum sirf saath nahi, 'hum' banenge. 🎀" }
-    ]
-  },
-
-  bucket: {
-    title: "Our 2027 Bucket List",
-    lead: "Tap karke 'promise' karo — ek din sab tick karenge.",
-    items: [
-      "Pehli baar milna — pehli mulaqat 🤞",
-      "Ek coffee / chai date, tumhari favourite jagah pe ☕",
-      "Saath mein ek poori raat baatein, bina neend ke 🌙",
-      "Pehli ladai, pehli sorry, aur pehla hug 🤍",
-      "Ek movie night (ya ek full series binge) 🍿",
-      "Ek chhota sa surprise, bina kisi reason ke 🎁",
-      "Saath mein ek trip / long drive 🚗",
-      "31 December 2027 — ek saal pura, aur abhi bhi saath 🎆"
-    ],
-    doneNote: "Poori list promise ho gayi — ab bas ek ek karke tick karni hain. ❤️"
+    eyebrow: "Ek hi promise 🤞",
+    title: "Sirf ek promise",
+    lead: "Poori list nahi — bas ek baat, dil se.",
+    small: "I promise, hamesha",
+    text: "Main hamesha tumhare saath rahunga — har din, har mood mein, har situation mein. Good days ho ya tough, tumhari smile ho ya aansu — main kahin nahi jaa raha. Tumhare saath hoon, aur hamesha rahunga. ❤️",
+    sealHint: "tap to seal this promise 🤍",
+    sealedLabel: "Sealed 🫂",
+    doneNote: "Bas yahi ek promise hai — aur isse main kabhi nahi todunga. ❤️"
   },
 
   final: {

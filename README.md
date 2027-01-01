@@ -7,19 +7,18 @@ A little interactive love-letter website made for Shalu, with all her photos, th
 - **Online (share this link):** https://srijans255-sys.github.io/shalu-2027/
 - **Offline on this PC:** double-click `index.html` (works in Chrome / Brave). The album art and music play from local files; everything runs without a server.
 
-## What's inside (10 stages + envelope, tap Next or the dots)
+## What's inside (9 stages + envelope, tap Next or the dots)
 
 0. **The Envelope** — tap the wax seal (S) to open the letter, confetti + music start.
 1. **Greet** — "Happy New Year, Shalu 🎀 meri pasandida aurat".
 2. **Do you love me?** — a Yes button + a cheeky **No** button that keeps dodging away and shrinking (classic playful "say no if you can"). Yes = hearts + next.
 3. **My 2026** — just the **Dec** chip; tap it and it bursts gold: *You arrived.* + days counter since **10 Dec 2026** (the day we first met).
 4. **The Letter** — your message, word for word, revealed paragraph by paragraph on cream paper.
-5. **Reasons I Love You** — 6 flip cards.
-6. **Shalu 🎀** — polaroid carousel with all 7 photos + your Snapchat video. Swipe or arrows; tap a photo to enlarge.
+5. **Reasons I Love You 💘** — 6 colorful flip cards with funny front hints, wobbling icons and bright gradient backs (6th card is the "sheeshe me gaalo ko" punchline).
+6. **Shalu 🎀** — polaroid carousel with all 7 photos + your Snapchat video. Photo 7 (the black-&-white eyes close-up) has its own **widescreen frame** (`wide: true` in config) so both eyes show naturally without tapping. Swipe or arrows; tap a photo to enlarge.
 7. **Play Zone** — 3 mini things: Scratch card 🪙, Fortune wheel 🎡 (2027 predictions), Catch-the-Hearts 💘 (catch 10 in 20s).
-8. **Promise Wall** — 6 promise notes to tap and seal.
-9. **2027 Bucket List** — 8 wishes to tick / promise.
-10. **Last Wish** — press & hold the heart until the ring fills → fireworks + final declaration.
+8. **Sirf ek promise** — one single promise card: *"Main hamesha tumhare saath rahunga…"* Tap it to seal → wax seal, `Sealed 🫂` stamp, hearts + confetti.
+9. **Last Wish** — press & hold the heart until the ring fills → fireworks + final declaration.
 
 ## How to edit anything
 
@@ -27,17 +26,18 @@ Everything editable lives in **`js/config.js`** (one `window.SITE_CONFIG = {...}
 
 - **Letter text:** `letter.paragraphs` (array of strings; first = script-style heading, last = styled sign-off).
 - **Captions / photo order:** `photos.slides` (each entry: `src`, `caption`, optional `poster` + `video: true`).
-- **Reasons, timeline, promises, bucket list, wheel predictions, scratch messages, final lines:** all in the same file.
+- **Reasons, single promise, wheel predictions, scratch messages, final lines:** all in the same file. (`reasons.items` each take `icon`, `tag`, `hint`, `emoji`, `text`; `promises` is one card with `text`, `sealHint`, `sealedLabel`, `doneNote`.)
+- **Photo frame style:** add `wide: true` to a `photos.slides` entry to show that photo in a widescreen "contain" frame instead of the 3:4 polaroid crop.
 - **Photos:** replace files in `assets/photos/` keeping the same names (or change `src` in config).
 - **Music:** replace `assets/music/music.mp3` with any soft instrumental (loops automatically; plays after the seal is tapped).
 - **Days-since-December counter:** `startedDecember` (currently `2026-12-10`, the day they first met).
-- **Background image (stages 1–10):** `assets/photos/bg.jpg`, shown under a dark gradient from `.bg` in `css/style.css`.
+- **Background image (stages 1–9):** `assets/photos/bg.jpg`, shown under a dark gradient from `.bg` in `css/style.css`.
 
 ## Point & Quote mode (for reporting corrections)
 
 Open the site with **`?point=1`** appended, e.g. `https://srijans255-sys.github.io/shalu-2027/?point=1`.
 
-- In this mode clicking/tapping anything on a stage (or the cover) does **not** trigger it — instead it highlights it and shows a pointer code like `S4 · Letter · para 3 of 12`, `S6 · Photos · caption of photo 2`, `S9 · Promise Wall · promise note 2 of 6`, `COVER · her name "Shalu"`.
+- In this mode clicking/tapping anything on a stage (or the cover) does **not** trigger it — instead it highlights it and shows a pointer code like `S4 · Letter · para 3 of 12`, `S6 · Photos · caption of photo 2`, `S8 · Promise · single promise card`, `COVER · her name "Shalu"`.
 - Type the problem in the box → **Copy pointer + problem** → paste in chat. Example output:
 
   ```
@@ -49,7 +49,7 @@ Open the site with **`?point=1`** appended, e.g. `https://srijans255-sys.github.
 - Top bar: `◀ ▶` move through stages (works while point mode intercepts clicks), `Open` opens the envelope, `Turn off` temporarily restores normal clicking; `✕` clears the panel.
 - Normal visitors (no `?point=1`) never see the bar and the site behaves exactly as before — `js/point.js` returns immediately.
 
-Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S6 Photos · S7 Play Zone · S8 Promise Wall · S9 Bucket List · S10 Final · plus COVER.
+Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S6 Photos · S7 Play Zone · S8 Promise · S9 Final · plus COVER.
 
 ## Notes
 

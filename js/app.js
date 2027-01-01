@@ -288,13 +288,13 @@
   STAGES.push({
     build: function () {
       var cards = C.reasons.items.map(function (it, i) {
-        return '<button class="flip" data-f="' + i + '"><div class="flip-in">' +
-          '<div class="flip-face front"><span class="fnum">#' + (i + 1) + '</span><span class="ficon">' + it.icon + '</span><span class="fhint">tap to open</span></div>' +
-          '<div class="flip-face back"><p>' + it.text + '</p></div>' +
+        return '<button class="flip" data-f="' + i + '" aria-label="reason ' + (i + 1) + '"><div class="flip-in">' +
+          '<div class="flip-face front"><span class="fnum">#' + (i + 1) + '</span><span class="ftag">' + (it.tag || 'reason') + '</span><span class="ficon">' + it.icon + '</span><span class="fhint">' + (it.hint || 'tap to open') + '</span></div>' +
+          '<div class="flip-face back"><span class="bquote">❝</span><p>' + it.text + '</p><span class="bemoji">' + (it.emoji || '🤭') + '</span></div>' +
           '</div></button>';
       }).join('');
       return '<section class="stage" data-i="4"><div class="stage-inner">' +
-        '<div class="eyebrow">Reasons</div>' +
+        '<div class="eyebrow">' + (C.reasons.eyebrow || 'Reasons') + '</div>' +
         '<h2 class="stage-title">' + C.reasons.title + '</h2>' +
         '<p class="lead">' + C.reasons.lead + '</p>' +
         '<div class="flip-grid" id="flipGrid">' + cards + '</div>' +
@@ -332,7 +332,9 @@
           ? '<video src="' + s.src + '" poster="' + (s.poster || '') + '" muted loop playsinline preload="metadata"></video>'
           : '<img src="' + s.src + '" alt="' + C.herName + '" loading="lazy" draggable="false">';
         var cls = s.video ? 'ph video' : 'ph';
-        return '<figure class="slide"><div class="polaroid"><div class="' + cls + '">' + media + '</div>' +
+        var pcls = 'polaroid';
+        if (s.wide) { cls += ' wide'; pcls += ' wide'; }
+        return '<figure class="slide"><div class="' + pcls + '"><div class="' + cls + '">' + media + '</div>' +
           '<figcaption class="script">' + s.caption + '</figcaption></div></figure>';
       }).join('');
       var dots = C.photos.slides.map(function (_, i) { return '<span class="cdot' + (i === 0 ? ' on' : '') + '" data-s="' + i + '"></span>'; }).join('');
@@ -642,83 +644,46 @@
     }
   });
 
-  /* 8 — Promise wall */
+  /* 7 — One promise */
   STAGES.push({
     build: function () {
-      var notes = C.promises.items.map(function (p, i) {
-        return '<button class="note ' + p.color + '" data-p="' + i + '"><span class="note-pin">🤍</span><span class="note-txt">' + p.text + '</span><span class="note-stamp">sealed 🫂</span></button>';
-      }).join('');
-      return '<section class="stage" data-i="7"><div class="stage-inner">' +
-        '<div class="eyebrow">Promise Wall</div>' +
+      return '<section class="stage" data-i="7"><div class="stage-inner center">' +
+        '<div class="eyebrow">' + (C.promises.eyebrow || 'Promise') + '</div>' +
         '<h2 class="stage-title">' + C.promises.title + '</h2>' +
         '<p class="lead">' + C.promises.lead + '</p>' +
-        '<div class="notes" id="notes">' + notes + '</div>' +
-        '<p class="promise-counter"><b id="promCnt">0</b>/' + C.promises.items.length + ' ' + C.promises.counterSuffix + '</p>' +
+        '<button class="promise-card" id="promiseCard" aria-label="seal this promise">' +
+        '<span class="pc-seal">💌</span>' +
+        '<span class="pc-small">' + C.promises.small + '</span>' +
+        '<span class="pc-text">' + C.promises.text + '</span>' +
+        '<span class="pc-hint">' + C.promises.sealHint + '</span>' +
+        '<span class="pc-stamp">' + C.promises.sealedLabel + '</span>' +
+        '</button>' +
+        '<p class="done-note" id="promiseDone">' + C.promises.doneNote + '</p>' +
         '<div class="center-row"><button class="btn primary" data-next>Next →</button></div>' +
         '</div></section>';
     },
     onEnter: function (root) {
-      var cnt = $('#promCnt', root);
-      function upd() { cnt.textContent = $$('.note.sealed', root).length; }
-      $$('.note', root).forEach(function (n) {
-        if (n._w) return; n._w = true;
-        n.addEventListener('click', function () {
-          if (n.classList.contains('sealed')) return;
-          n.classList.add('sealed');
-          var r = n.getBoundingClientRect();
-          fx.hearts(r.left + r.width / 2, r.top + 10, 6);
-          upd();
-          if ($$('.note.sealed', root).length === C.promises.items.length) {
-            setTimeout(function () { fx.burst(window.innerWidth / 2, window.innerHeight / 2, { kind: 'confetti', count: 60 }); }, 180);
-          }
+      var card = $('#promiseCard', root), done = $('#promiseDone', root);
+      if (!card._w) {
+        card._w = true;
+        card.addEventListener('click', function () {
+          if (card.classList.contains('sealed')) return;
+          card.classList.add('sealed');
+          done.classList.add('show');
+          var r = card.getBoundingClientRect();
+          fx.hearts(r.left + r.width / 2, r.top + r.height / 2, 16);
+          fx.burst(r.left + r.width / 2, r.top + 24, { kind: 'hearts', count: 10, power: .9 });
+          setTimeout(function () { fx.burst(window.innerWidth / 2, window.innerHeight * 0.32, { kind: 'confetti', count: 55 }); }, 180);
+          try { if (navigator.vibrate) navigator.vibrate([30, 50, 40]); } catch (e) {}
         });
-      });
-      upd();
-    }
-  });
-
-  /* 9 — Bucket list */
-  STAGES.push({
-    build: function () {
-      var items = C.bucket.items.map(function (t, i) {
-        return '<button class="wish" data-w="' + i + '"><span class="wbox"></span><span class="wtxt">' + t + '</span></button>';
-      }).join('');
-      return '<section class="stage" data-i="8"><div class="stage-inner">' +
-        '<div class="eyebrow">2027 Bucket List</div>' +
-        '<h2 class="stage-title">' + C.bucket.title + '</h2>' +
-        '<p class="lead">' + C.bucket.lead + '</p>' +
-        '<div class="wishes" id="wishes">' + items + '</div>' +
-        '<p class="promise-counter"><b id="wishCnt">0</b>/' + C.bucket.items.length + ' promised</p>' +
-        '<p class="done-note" id="wishesDone">' + C.bucket.doneNote + '</p>' +
-        '<div class="center-row"><button class="btn primary" data-next>Next →</button></div>' +
-        '</div></section>';
-    },
-    onEnter: function (root) {
-      var cnt = $('#wishCnt', root), done = $('#wishesDone', root);
-      function upd() {
-        var n = $$('.wish.done', root).length;
-        cnt.textContent = n;
-        done.classList.toggle('show', n === C.bucket.items.length);
       }
-      $$('.wish', root).forEach(function (w) {
-        if (w._w) return; w._w = true;
-        w.addEventListener('click', function () {
-          w.classList.toggle('done');
-          if (w.classList.contains('done')) {
-            var r = w.getBoundingClientRect();
-            fx.hearts(r.left + 26, r.top + r.height / 2, 4);
-          }
-          upd();
-        });
-      });
-      upd();
     }
   });
 
-  /* 10 — Final declaration */
+  /* 8 — Final declaration */
   STAGES.push({
     build: function () {
-      return '<section class="stage" data-i="9"><div class="stage-inner center">' +
+      return '<section class="stage" data-i="8"><div class="stage-inner center">' +
         '<div class="eyebrow">Declaration</div>' +
         '<h2 class="stage-title">' + C.final.title + '</h2>' +
         '<p class="lead">' + C.final.lead + '</p>' +
