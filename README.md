@@ -7,19 +7,19 @@ A little interactive love-letter website made for Shalu, with all her photos, th
 - **Online (share this link):** https://srijans255-sys.github.io/shalu-2027/
 - **Offline on this PC:** double-click `index.html` (works in Chrome / Brave). The album art and music play from local files; everything runs without a server.
 
-## What's inside (11 stages, tap Next or the dots)
+## What's inside (10 stages + envelope, tap Next or the dots)
 
-1. **The Envelope** — tap the wax seal (S) to open the letter, confetti + music start.
-2. **A little question** — "Kya tum ready ho 2027 ki pehli parchi padhne ke liye?"
-3. **My 2026** — 12 month chips; tap **Dec** and it bursts gold: *You arrived.* + days counter since 1 Dec 2026.
+0. **The Envelope** — tap the wax seal (S) to open the letter, confetti + music start.
+1. **Greet** — "Happy New Year, Shalu 🎀 meri pasandida aurat".
+2. **Do you love me?** — a Yes button + a cheeky **No** button that keeps dodging away and shrinking (classic playful "say no if you can"). Yes = hearts + next.
+3. **My 2026** — just the **Dec** chip; tap it and it bursts gold: *You arrived.* + days counter since **10 Dec 2026** (the day we first met).
 4. **The Letter** — your message, word for word, revealed paragraph by paragraph on cream paper.
 5. **Reasons I Love You** — 6 flip cards.
 6. **Shalu 🎀** — polaroid carousel with all 7 photos + your Snapchat video. Swipe or arrows; tap a photo to enlarge.
-7. **Our Timeline** — "Us, so far" (online, late-night talks, Dec 2026, 1 Jan 2027, first meet).
-8. **Play Zone** — 3 mini things: Scratch card 🪙, Fortune wheel 🎡 (2027 predictions), Catch-the-Hearts 💘 (catch 10 in 20s).
-9. **Promise Wall** — 6 promise notes to tap and seal.
-10. **2027 Bucket List** — 8 wishes to tick / promise.
-11. **Last Wish** — press & hold the heart until the ring fills → fireworks + final declaration.
+7. **Play Zone** — 3 mini things: Scratch card 🪙, Fortune wheel 🎡 (2027 predictions), Catch-the-Hearts 💘 (catch 10 in 20s).
+8. **Promise Wall** — 6 promise notes to tap and seal.
+9. **2027 Bucket List** — 8 wishes to tick / promise.
+10. **Last Wish** — press & hold the heart until the ring fills → fireworks + final declaration.
 
 ## How to edit anything
 
@@ -30,7 +30,8 @@ Everything editable lives in **`js/config.js`** (one `window.SITE_CONFIG = {...}
 - **Reasons, timeline, promises, bucket list, wheel predictions, scratch messages, final lines:** all in the same file.
 - **Photos:** replace files in `assets/photos/` keeping the same names (or change `src` in config).
 - **Music:** replace `assets/music/music.mp3` with any soft instrumental (loops automatically; plays after the seal is tapped).
-- **Days-since-December counter:** `startedDecember` (currently `2026-12-01`).
+- **Days-since-December counter:** `startedDecember` (currently `2026-12-10`, the day they first met).
+- **Background image (stages 1–10):** `assets/photos/bg.jpg`, shown under a dark gradient from `.bg` in `css/style.css`.
 
 ## Point & Quote mode (for reporting corrections)
 
@@ -48,7 +49,7 @@ Open the site with **`?point=1`** appended, e.g. `https://srijans255-sys.github.
 - Top bar: `◀ ▶` move through stages (works while point mode intercepts clicks), `Open` opens the envelope, `Turn off` temporarily restores normal clicking; `✕` clears the panel.
 - Normal visitors (no `?point=1`) never see the bar and the site behaves exactly as before — `js/point.js` returns immediately.
 
-Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S6 Photos · S7 Us so far · S8 Play Zone · S9 Promise Wall · S10 Bucket List · S11 Final · plus COVER.
+Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S6 Photos · S7 Play Zone · S8 Promise Wall · S9 Bucket List · S10 Final · plus COVER.
 
 ## Notes
 
@@ -66,7 +67,7 @@ css/style.css      all styling/animations
 js/config.js       ALL editable content
 js/app.js          stage engine, canvas FX, scratch/wheel/catch game, envelope, music
 js/point.js        Point & Quote mode (only active with ?point=1 / ?fix=1)
-assets/photos/     p1..p7.jpg + video_poster.jpg
+assets/photos/     p1..p7.jpg + video_poster.jpg + bg.jpg (stage background)
 assets/video/      her.mp4
 assets/music/      music.mp3
 assets/fonts/      7 .woff2 files
