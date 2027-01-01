@@ -32,6 +32,24 @@ Everything editable lives in **`js/config.js`** (one `window.SITE_CONFIG = {...}
 - **Music:** replace `assets/music/music.mp3` with any soft instrumental (loops automatically; plays after the seal is tapped).
 - **Days-since-December counter:** `startedDecember` (currently `2026-12-01`).
 
+## Point & Quote mode (for reporting corrections)
+
+Open the site with **`?point=1`** appended, e.g. `https://srijans255-sys.github.io/shalu-2027/?point=1`.
+
+- In this mode clicking/tapping anything on a stage (or the cover) does **not** trigger it — instead it highlights it and shows a pointer code like `S4 · Letter · para 3 of 12`, `S6 · Photos · caption of photo 2`, `S9 · Promise Wall · promise note 2 of 6`, `COVER · her name "Shalu"`.
+- Type the problem in the box → **Copy pointer + problem** → paste in chat. Example output:
+
+  ```
+  ▸ POINTER: S4 · Letter · para 3 of 12
+    QUOTE: "I genuinely want to thank you..."
+    PROBLEM: change "..." to "..."
+  ```
+
+- Top bar: `◀ ▶` move through stages (works while point mode intercepts clicks), `Open` opens the envelope, `Turn off` temporarily restores normal clicking; `✕` clears the panel.
+- Normal visitors (no `?point=1`) never see the bar and the site behaves exactly as before — `js/point.js` returns immediately.
+
+Stage codes: S1 Greet · S2 Sawaal · S3 My 2026 · S4 Letter · S5 Reasons · S6 Photos · S7 Us so far · S8 Play Zone · S9 Promise Wall · S10 Bucket List · S11 Final · plus COVER.
+
 ## Notes
 
 - Fonts (Caveat, Playfair Display, Poppins — all SIL Open Font License) are self-hosted in `assets/fonts/`, so the site works offline and needs no Google Fonts request.
@@ -47,6 +65,7 @@ css/fonts.css      self-hosted font faces
 css/style.css      all styling/animations
 js/config.js       ALL editable content
 js/app.js          stage engine, canvas FX, scratch/wheel/catch game, envelope, music
+js/point.js        Point & Quote mode (only active with ?point=1 / ?fix=1)
 assets/photos/     p1..p7.jpg + video_poster.jpg
 assets/video/      her.mp4
 assets/music/      music.mp3

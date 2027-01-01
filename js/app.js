@@ -916,6 +916,7 @@
       fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, { kind: 'confetti', count: 70 });
     }, 900);
   }
+  api.openCover = openCover;
   cover.addEventListener('click', openCover);
   cover.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') openCover(); });
 
